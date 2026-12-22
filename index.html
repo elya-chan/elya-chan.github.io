@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Gogol Coffee — меню кофейни на Гоголя в Бишкеке</title>
+  <meta name="description" content="Меню Gogol Coffee на Гоголя, 16/1 в Бишкеке. Напитки, блюда и десерты, заказ в WhatsApp, часы работы и адрес на карте.">
+  <meta name="theme-color" content="#0d452e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gogol Coffee">
+  <meta property="og:locale" content="ru_KG">
+  <meta property="og:title" content="Gogol Coffee — кофейня на Гоголя">
+  <meta property="og:description" content="Бишкек, ул. Гоголя, 16/1. Выберите напитки, блюда и десерты и отправьте заказ в WhatsApp.">
+  <!-- После публикации поставьте полный https-адрес страницы в og:url и фотографии в og:image. -->
+  <meta property="og:url" content="./">
+  <meta property="og:image" content="assets/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Три холодных напитка на террасе Gogol Coffee">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/gogol.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="assets/gogol.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Gogol Coffee","telephone":"+996500777511","sameAs":["https://www.instagram.com/gogol.coffee/"],"hasMap":"https://2gis.kg/bishkek/geo/70000001088830047","address":{"@type":"PostalAddress","streetAddress":"ул. Гоголя, 16/1","addressLocality":"Бишкек","addressCountry":"KG"},"openingHours":["Mo-Fr 09:00-00:00","Sa-Su 11:00-00:00"]}</script>
+  <link rel="preload" as="font" href="fonts/Onest.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="fonts/Comforter.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Comforter&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Comforter&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="menu.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M5.4 7.5h13.2a1.5 1.5 0 0 1 1.5 1.4l1 10.3A1.6 1.6 0 0 1 19.5 21h-15a1.6 1.6 0 0 1-1.6-1.8l1-10.3a1.5 1.5 0 0 1 1.5-1.4Z"/><path d="M8.5 10.5v-5a3.5 3.5 0 0 1 7 0v5"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="prev" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></symbol>
+    <symbol id="prev" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></symbol>
+    <symbol id="bars" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-7-7 7 7 7-7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="remove" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m-10 0 1 14q0 1 1 1h10q1 0 1-1l1-14M10 10v7m4-7v7"/></symbol>
+  </svg>
+
+  <a class="skip" href="#menu">К меню</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="logo" href="#top" aria-label="Gogol Coffee, в начало страницы">
+        <img src="assets/gogol.jpg" alt="Gogol Coffee" width="56" height="56">
+      </a>
+      <button class="nav-toggle icon-btn" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Открыть навигацию">
+        <svg class="icon" aria-hidden="true"><use href="#bars"/></svg>
+      </button>
+      <nav id="navigation" aria-label="Основная навигация">
+        <a href="#menu">Меню</a>
+        <a href="#about">О нас</a>
+        <a href="#contacts">Как нас найти</a>
+      </nav>
+      <button class="cart-toggle" type="button" aria-haspopup="dialog" aria-controls="cart">
+        <svg class="icon" aria-hidden="true"><use href="#bag"/></svg>
+        Корзина <span id="count" aria-live="polite" aria-atomic="true">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="hero-copy">
+        <a class="location" href="#contacts">
+          <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>
+          <span data-address>Бишкек, ул. Гоголя, 16/1</span>
+        </a>
+        <h1 id="title">Gogol <span>Coffee</span></h1>
+        <a class="action" href="#menu">Смотреть меню <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+      <div class="hero-photo">
+        <img src="assets/drinks.jpg" width="1440" height="1920" fetchpriority="high" alt="На террасе Gogol Coffee — малиновый лимонад, шоколадный милкшейк и клубничная матча">
+      </div>
+    </section>
+
+    <section class="wrap menu" id="menu" aria-labelledby="menu-title">
+      <div class="menu-head">
+        <h2 id="menu-title">Меню</h2>
+        <div id="filters" role="group" aria-label="Категории меню"></div>
+      </div>
+      <noscript>Включите JavaScript, чтобы выбрать блюда. Можно также <a href="https://wa.me/996500777511">написать в WhatsApp</a>.</noscript>
+      <p class="visually-hidden" id="results" role="status"></p>
+      <div id="products"></div>
+    </section>
+
+    <section class="about wrap" id="about" aria-labelledby="about-title">
+      <div class="story">
+        <h2 id="about-title">О нас</h2>
+        <p>Gogol Coffee — кофейня на улице Гоголя в Бишкеке. Заходите за напитком, пастой, бургером или десертом: мы открыты до полуночи, а кухня по будням работает до 23:00.</p>
+        <p>Заказ можно собрать на сайте и отправить в WhatsApp. Там же можно забронировать столик.</p>
+      </div>
+      <img class="room" src="assets/interior.jpg" width="360" height="640" loading="lazy" alt="Зал Gogol Coffee с зелёной стеной, подвесными светильниками и столиками у дивана">
+    </section>
+  </main>
+
+  <footer id="contacts" aria-labelledby="contacts-title">
+    <div class="wrap">
+      <h2 id="contacts-title">Как нас найти</h2>
+      <div class="details">
+        <div>
+          <h3>Адрес</h3>
+          <address data-address>Бишкек, ул. Гоголя, 16/1</address>
+          <a id="map" class="link" target="_blank" rel="noopener noreferrer" href="https://2gis.kg/bishkek/geo/70000001088830047">Открыть в 2ГИС <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+        <div><h3>Часы работы</h3><dl id="schedule"></dl></div>
+        <div>
+          <h3>Контакты</h3>
+          <a id="phone" href="tel:+996500777511">+996 500 777 511</a>
+          <div class="social">
+            <a id="instagram" class="link" href="https://www.instagram.com/gogol.coffee/" target="_blank" rel="noopener noreferrer">Instagram <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+            <a id="whatsapp" class="link" href="https://wa.me/996500777511" target="_blank" rel="noopener noreferrer">WhatsApp <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="product" aria-labelledby="product-title">
+    <div class="product-layout">
+      <button class="icon-btn close" type="button" aria-label="Закрыть карточку" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+      <div id="product-photo"></div>
+      <form id="purchase">
+        <h2 id="product-title"></h2>
+        <p id="description" hidden></p>
+        <dl class="composition">
+          <div><dt>Состав</dt><dd id="ingredients"></dd></div>
+          <div><dt id="size-label">Объём</dt><dd id="size"></dd></div>
+          <div><dt>Цена</dt><dd id="price"></dd></div>
+        </dl>
+        <fieldset id="options" hidden><legend></legend><div></div></fieldset>
+        <div class="purchase-actions">
+          <div id="product-qty"></div>
+          <button class="action" type="submit">В корзину</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="cart" aria-labelledby="cart-title">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h2 id="cart-title">Корзина</h2>
+        <button class="close icon-btn" type="button" aria-label="Закрыть корзину" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+      </div>
+      <div class="cart-body">
+        <div id="empty">
+          <p>В корзине пока пусто</p>
+          <a href="#menu" class="action">Смотреть меню <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+        </div>
+        <ul id="lines"></ul>
+      </div>
+      <div class="summary" hidden>
+        <div class="sum-row" aria-live="polite" aria-atomic="true"><span>Итого</span><strong id="total"></strong></div>
+        <p id="subtotal" hidden></p>
+        <details class="order-fields">
+          <summary>Имя, время и комментарий</summary>
+          <label>Имя<input id="f-name" autocomplete="given-name"></label>
+          <label>Как получить<select id="f-mode"><option value="">Не выбрано</option><option>Самовывоз</option><option>В зале</option><option>Доставка</option></select></label>
+          <label>Ко времени<input id="f-time" placeholder="например, 19:30"></label>
+          <label>Комментарий<input id="f-note"></label>
+        </details>
+        <p id="explain"></p>
+        <a class="action" id="checkout" target="_blank" rel="noopener noreferrer">Оформить заказ <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <p id="storage-error" hidden>Браузер не сохраняет корзину. После перезагрузки выбор может исчезнуть.</p>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Gogol Coffee</title>
+  <meta name="theme-color" content="#0d452e">
+  <!-- Мини-приложение Telegram. Лежит в папке сайта рядом с index.html:
+       берёт меню и контакты из menu.js, фото из assets, шрифты из fonts. -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Comforter&display=swap">
+  <link rel="stylesheet" href="tg.css">
+  <script src="menu.js" defer></script>
+  <script src="tg.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <img class="logo" src="assets/gogol.jpg" alt="" width="40" height="40">
+    <div class="brand">
+      <b>Gogol <span>Coffee</span></b>
+      <small data-address>Бишкек, ул. Гоголя, 16/1</small>
+    </div>
+    <button class="cart-btn" id="cart-open" type="button" aria-label="Корзина">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.4 7.5h13.2a1.5 1.5 0 0 1 1.5 1.4l1 10.3A1.6 1.6 0 0 1 19.5 21h-15a1.6 1.6 0 0 1-1.6-1.8l1-10.3a1.5 1.5 0 0 1 1.5-1.4Z"/><path d="M8.5 10.5v-5a3.5 3.5 0 0 1 7 0v5"/></svg>
+      <span id="count">0</span>
+    </button>
+  </header>
+
+  <div class="bar">
+    <nav class="tabs" role="tablist" aria-label="Разделы">
+      <button type="button" role="tab" data-tab="menu" aria-selected="true">Меню</button>
+      <button type="button" role="tab" data-tab="book" aria-selected="false">Бронь</button>
+      <button type="button" role="tab" data-tab="info" aria-selected="false">Контакты</button>
+    </nav>
+    <div class="cats" id="cats" aria-label="Категории"></div>
+  </div>
+
+  <main>
+    <section id="tab-menu" class="panel" role="tabpanel">
+      <div id="list"></div>
+    </section>
+
+    <section id="tab-book" class="panel" role="tabpanel" hidden>
+      <h1>Бронь стола</h1>
+      <p class="lead">Оставьте заявку, администратор свяжется с вами и подтвердит стол.</p>
+      <form id="book-form" class="form" novalidate>
+        <div class="field">
+          <span class="label">Гостей</span>
+          <div class="guests">
+            <button type="button" class="round" data-guests="-1" aria-label="Меньше гостей">−</button>
+            <output id="b-guests">2</output>
+            <button type="button" class="round" data-guests="1" aria-label="Больше гостей">+</button>
+          </div>
+        </div>
+        <div class="row">
+          <label class="field">Дата<input id="b-date" type="date" required></label>
+          <label class="field">Время<input id="b-time" type="time" required step="900"></label>
+        </div>
+        <label class="field">Имя<input id="b-name" autocomplete="given-name" maxlength="60" required></label>
+        <label class="field">Телефон<input id="b-phone" type="tel" autocomplete="tel" placeholder="+996 500 123 456" maxlength="20" required></label>
+        <label class="field">Комментарий<input id="b-note" maxlength="200" placeholder="например, у окна"></label>
+        <p class="error" id="book-error" role="alert" hidden></p>
+        <p class="hint" id="book-hint"></p>
+      </form>
+    </section>
+
+    <section id="tab-info" class="panel" role="tabpanel" hidden>
+      <h1>Как нас найти</h1>
+      <div class="info-card">
+        <span class="label">Адрес</span>
+        <p data-address>Бишкек, ул. Гоголя, 16/1</p>
+        <a class="pill" id="map" data-ext href="#">Открыть в 2ГИС</a>
+      </div>
+      <div class="info-card">
+        <span class="label">Часы работы</span>
+        <dl id="schedule"></dl>
+        <p class="hint">График кухни в выходные уточняйте у администратора.</p>
+      </div>
+      <div class="info-card">
+        <span class="label">Контакты</span>
+        <a class="phone" id="phone" href="#"></a>
+        <div class="pills">
+          <a class="pill" id="whatsapp" data-ext href="#">WhatsApp</a>
+          <a class="pill" id="instagram" data-ext href="#">Instagram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <section class="sheet" id="item-sheet" role="dialog" aria-modal="true" aria-labelledby="item-title" hidden>
+    <button class="sheet-close" type="button" aria-label="Закрыть">×</button>
+    <div id="item-body"></div>
+  </section>
+
+  <section class="sheet" id="cart-sheet" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <button class="sheet-close" type="button" aria-label="Закрыть">×</button>
+    <h2 id="cart-title">Корзина</h2>
+    <div id="cart-empty" class="empty">
+      <p>В корзине пока пусто</p>
+      <button type="button" class="pill" id="to-menu">Смотреть меню</button>
+    </div>
+    <div id="cart-full">
+      <ul id="lines"></ul>
+      <div class="sum"><span>Итого</span><strong id="total"></strong></div>
+      <p class="hint" id="subtotal" hidden></p>
+      <div class="form">
+        <label class="field">Имя<input id="o-name" autocomplete="given-name" maxlength="60"></label>
+        <label class="field">Как получить
+          <select id="o-mode"><option value="">Не выбрано</option><option>В зале</option><option>Самовывоз</option><option>Доставка</option></select>
+        </label>
+        <label class="field">Ко времени<input id="o-time" maxlength="40" placeholder="например, 19:30"></label>
+        <label class="field">Комментарий<input id="o-note" maxlength="200"></label>
+      </div>
+      <p class="hint" id="cart-hint"></p>
+    </div>
+  </section>
+
+  <button class="main-btn" id="main-btn" type="button" hidden></button>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
